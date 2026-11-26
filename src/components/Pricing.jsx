@@ -3,7 +3,7 @@ import { useCopy } from '../i18n/index.js'
 
 /** What you pay now, the price it replaces (struck through as it scrolls in), and the unit. */
 function Price({ price, wasFirst }) {
-  const was = (
+  const was = price.was && (
     <span className="p-was" aria-label={price.wasLabel}>
       {price.was}
     </span>
@@ -68,6 +68,7 @@ export default function Pricing() {
                 ))}
               </ul>
             </div>
+            {/* Setup package card: hidden for now
             <div className="setup" data-rv="" style={delay('.15s')}>
               <div>
                 <div className="p-head">
@@ -83,6 +84,7 @@ export default function Pricing() {
                 </a>
               </div>
             </div>
+            */}
           </div>
         </div>
       </div>

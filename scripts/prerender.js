@@ -114,6 +114,7 @@ function jsonLd(locale) {
             url: APP,
             availability: 'https://schema.org/InStock',
           },
+          /* Setup package offer: hidden for now, along with its pricing card.
           {
             '@type': 'Offer',
             name: plain(setup.name),
@@ -128,6 +129,7 @@ function jsonLd(locale) {
             },
             availability: 'https://schema.org/InStock',
           },
+          */
         ],
       },
       {
@@ -249,15 +251,16 @@ ${plain(t.pricing.lede)}
 
 ### ${plain(plan.name)}: ${plain(plan.price.now)} ${plain(plan.price.unit)}
 
-${plain(plan.price.wasLabel)}. ${plain(plan.price.note)}. ${plain(plan.desc)} ${plain(plan.terms)}.
+${plan.price.wasLabel ? `${plain(plan.price.wasLabel)}. ` : ''}${plain(plan.price.note)}. ${plain(plan.desc)} ${plain(plan.terms)}.
 
 ${list(plan.features)}
 
+${'' /* Setup package: hidden for now, along with its pricing card.
 ### ${plain(setup.name)}: ${plain(setup.price.now)} ${plain(setup.price.unit)}
 
 ${plain(setup.price.wasLabel)}. ${plain(setup.desc)}
 
-${plain(t.pricing.footnote)}
+*/}${plain(t.pricing.footnote)}
 
 ## ${heading(t.faq.label)}: ${plain(t.faq.title)}
 
@@ -290,8 +293,9 @@ delaCRM is a WhatsApp-first CRM for one-person and small businesses, made in Tel
 
 Key facts:
 
-- Price: ${plain(t.pricing.plan.price.now)}${plain(t.pricing.plan.price.unit)} (${plain(t.pricing.plan.price.note)}). One plan, every feature, unlimited users. Free trial with no credit card (100 messages a month).
+- Price: ${plain(t.pricing.plan.price.now)}${plain(t.pricing.plan.price.unit)} (${plain(t.pricing.plan.price.note)}). One plan, every feature, unlimited users. Free trial with no credit card (100 messages a month).${'' /* Setup package: hidden for now, along with its pricing card.
 - Setup package: ${plain(t.pricing.setup.price.now)} ${plain(t.pricing.setup.price.unit)} one-time, ${plain(t.pricing.setup.price.wasLabel)}.
+*/}
 - Channels: ${plain(t.allInOne.items.slice(0, 3).join('; '))}.
 - Works with Claude and ChatGPT as a connector (MCP). Also has an API and webhooks.
 - Meta charges its own per-message fees for business-initiated template messages, separately from the subscription.
