@@ -9,10 +9,11 @@ import AllInOne from './components/AllInOne.jsx'
 import GettingStarted from './components/GettingStarted.jsx'
 import Pricing from './components/Pricing.jsx'
 import Faq from './components/Faq.jsx'
+import Contact from './components/Contact.jsx'
 import Cta from './components/Cta.jsx'
 
 /** Every section, in page order, by id; the side dots follow this. */
-const SECTIONS = ['top', 'work', 'build', 'ways', 'all', 'how', 'pricing', 'faq', 'start-cta']
+const SECTIONS = ['top', 'work', 'build', 'ways', 'all', 'how', 'pricing', 'faq', 'contact', 'start-cta']
 
 export default function App() {
   const { locale, t } = useLocale()
@@ -35,6 +36,7 @@ export default function App() {
         <GettingStarted />
         <Pricing />
         <Faq />
+        <Contact />
         <Cta />
       </main>
     </div>

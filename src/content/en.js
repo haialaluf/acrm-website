@@ -1,12 +1,12 @@
 /* All English page copy. Mirror any structural change here in he.js. */
-import { APP, EMAIL, HAS_WHATSAPP, whatsapp } from './links.js'
+import { APP, CONTACT, EMAIL, HAS_WHATSAPP, whatsapp } from './links.js'
 
 const CHAT = whatsapp('Hi, I’d like to hear about delaCRM')
 const CHAT_SETUP = whatsapp('Hi, I’d like to hear about the setup package')
-/* Until our WhatsApp number is set, the "WhatsApp" buttons fall back to
-   email, so their wording has to say email too. */
-const CHAT_LABEL = HAS_WHATSAPP ? 'Chat with us on WhatsApp' : 'Email us'
-const VIA = HAS_WHATSAPP ? 'on WhatsApp' : 'by email'
+/* Until our WhatsApp number is set, the "WhatsApp" buttons lead to the
+   contact form, so their wording has to say so too. */
+const CHAT_LABEL = HAS_WHATSAPP ? 'Chat with us on WhatsApp' : 'Get in touch'
+const VIA = HAS_WHATSAPP ? 'on WhatsApp' : 'through our contact form'
 const TERMS = 'No credit card · No commitment · ₪150/month incl. VAT'
 
 export default {
@@ -31,6 +31,7 @@ export default {
     chatShort: HAS_WHATSAPP ? 'WhatsApp' : 'Email',
     chatHref: CHAT,
     signIn: 'Sign in',
+    contact: { label: 'Get in touch', href: CONTACT },
     menu: 'Menu',
     /** Section names, by id, for the dots on the side of the page. */
     sections: {
@@ -42,6 +43,7 @@ export default {
       how: 'Getting started',
       pricing: 'Pricing',
       faq: 'FAQ',
+      contact: 'Contact',
       'start-cta': 'Get started',
     },
   },
@@ -479,6 +481,55 @@ export default {
         a: 'No. We’re a Meta-approved tech provider, which is what lets you connect your number the official way. delaCRM is an independent company.',
       },
     ],
+  },
+
+  contact: {
+    label: '07 / Contact',
+    title: 'Get in touch',
+    lede: 'Tell us a little about your business and we’ll get back to you within one business day.',
+    card: 'Send us a message',
+    required: 'Fields marked * are required.',
+    fields: {
+      email: { label: 'Email', placeholder: 'you@yourbusiness.com' },
+      firstName: { label: 'First name', placeholder: 'First name' },
+      lastName: { label: 'Last name', placeholder: 'Last name' },
+      business: { label: 'Business name', placeholder: 'Business name' },
+      phone: { label: 'Phone (WhatsApp)', placeholder: '050-123-4567' },
+      type: {
+        label: 'Type of business',
+        placeholder: 'Select…',
+        options: [
+          'Producer',
+          'Health clinic or therapist',
+          'Retreat',
+          'Fitness and sport',
+          'Home services and repairs',
+          'Real estate',
+          'Beauty and wellness',
+          'Courses and education',
+          'Shop or e-commerce',
+          'Professional services',
+          'Other',
+        ],
+      },
+      country: { label: 'Country', placeholder: 'Country', value: 'Israel' },
+      message: { label: 'How can we help?', placeholder: 'A few words about what you’d like to automate' },
+    },
+    submit: 'Send message',
+    sending: 'Sending…',
+    privacy: { before: 'We use these details only to reply to you. See our ', link: 'Privacy policy', after: '.' },
+    error: `Something went wrong and the message wasn’t sent. Please try again, or email us at ${EMAIL}.`,
+    sent: {
+      title: 'Thanks, we got your message',
+      body: 'We’ll reply within one business day, by email or WhatsApp. In the meantime you can start your free trial.',
+      cta: { label: 'Try it free', href: APP },
+    },
+    /* Shown when there's no form service yet and the visitor's email app opens instead. */
+    mailed: {
+      title: 'Your email app should now open',
+      body: `The message is written out and addressed to us; just press send. If nothing opened, email us at ${EMAIL}.`,
+    },
+    mailSubject: 'delaCRM: new message from the website',
   },
 
   cta: {

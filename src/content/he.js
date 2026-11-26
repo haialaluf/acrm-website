@@ -5,7 +5,7 @@
    the page itself; prices as "150 ₪" with VAT stated; never "open source".
    The reader is most often a business of one, so no team language outside
    the `team` variant. */
-import { APP, EMAIL, HAS_WHATSAPP, whatsapp } from './links.js'
+import { APP, CONTACT, EMAIL, HAS_WHATSAPP, whatsapp } from './links.js'
 
 /**
  * A Latin name set inside Hebrew text. The isolate marks stop the bidi
@@ -21,10 +21,10 @@ const META_SHORT = latin('Meta')
 
 const CHAT = whatsapp('היי, אשמח לשמוע על delaCRM')
 const CHAT_SETUP = whatsapp('היי, אשמח לשמוע על חבילת האפיון וההקמה')
-/* Until our WhatsApp number is set, the "WhatsApp" buttons fall back to
-   email, so their wording has to say email too. */
-const CHAT_LABEL = HAS_WHATSAPP ? 'דברו איתנו בוואטסאפ' : 'כתבו לנו במייל'
-const VIA = HAS_WHATSAPP ? 'בוואטסאפ' : 'במייל'
+/* Until our WhatsApp number is set, the "WhatsApp" buttons lead to the
+   contact form, so their wording has to say so too. */
+const CHAT_LABEL = HAS_WHATSAPP ? 'דברו איתנו בוואטסאפ' : 'צרו קשר'
+const VIA = HAS_WHATSAPP ? 'בוואטסאפ' : 'דרך טופס יצירת הקשר'
 const TERMS = 'בלי כרטיס אשראי · בלי התחייבות · 150 ₪ לחודש, כולל מע״מ'
 
 export default {
@@ -48,6 +48,7 @@ export default {
     chatShort: HAS_WHATSAPP ? 'וואטסאפ' : 'מייל',
     chatHref: CHAT,
     signIn: 'כניסה',
+    contact: { label: 'צרו קשר', href: CONTACT },
     menu: 'תפריט',
     sections: {
       top: 'ראשי',
@@ -58,6 +59,7 @@ export default {
       how: 'איך מתחילים',
       pricing: 'מחירים',
       faq: 'שאלות נפוצות',
+      contact: 'צרו קשר',
       'start-cta': 'מתחילים',
     },
   },
@@ -493,6 +495,55 @@ export default {
         a: `לא. אנחנו ספק טכנולוגי מאושר של ${META_SHORT}, ולכן אפשר לחבר את המספר בדרך הרשמית. ${DELA} היא חברה עצמאית.`,
       },
     ],
+  },
+
+  contact: {
+    label: '07 / צרו קשר',
+    title: 'צרו קשר',
+    lede: 'ספרו לנו קצת על העסק, ונחזור אליכם תוך יום עסקים אחד.',
+    card: 'שלחו לנו הודעה',
+    required: 'שדות עם * הם שדות חובה.',
+    fields: {
+      email: { label: 'מייל', placeholder: 'you@yourbusiness.com' },
+      firstName: { label: 'שם פרטי', placeholder: 'שם פרטי' },
+      lastName: { label: 'שם משפחה', placeholder: 'שם משפחה' },
+      business: { label: 'שם העסק', placeholder: 'שם העסק' },
+      phone: { label: 'טלפון (וואטסאפ)', placeholder: '050-123-4567' },
+      type: {
+        label: 'סוג העסק',
+        placeholder: 'בחרו…',
+        options: [
+          'מפיק/ת',
+          'קליניקה או מטפל/ת',
+          'ריטריט',
+          'כושר וספורט',
+          'שירותים ותיקונים לבית',
+          'נדל״ן',
+          'יופי וטיפוח',
+          'קורסים והדרכות',
+          'חנות או מסחר אונליין',
+          'שירותים מקצועיים',
+          'אחר',
+        ],
+      },
+      country: { label: 'מדינה', placeholder: 'מדינה', value: 'ישראל' },
+      message: { label: 'איך נוכל לעזור?', placeholder: 'כמה מילים על מה שתרצו להפוך לאוטומטי' },
+    },
+    submit: 'שליחה',
+    sending: 'שולחים…',
+    privacy: { before: 'נשתמש בפרטים רק כדי לחזור אליכם. פרטים נוספים ב', link: 'מדיניות הפרטיות', after: '.' },
+    error: `משהו השתבש וההודעה לא נשלחה. נסו שוב, או כתבו לנו ל־${EMAIL}.`,
+    sent: {
+      title: 'תודה, קיבלנו את ההודעה',
+      body: 'נחזור אליכם תוך יום עסקים אחד, במייל או בוואטסאפ. בינתיים אפשר להתחיל את תקופת הניסיון בחינם.',
+      cta: { label: 'נסו בחינם', href: APP },
+    },
+    /* Shown when there's no form service yet and the visitor's email app opens instead. */
+    mailed: {
+      title: 'תוכנת המייל שלכם אמורה להיפתח עכשיו',
+      body: `ההודעה כבר כתובה וממוענת אלינו, רק לוחצים על שליחה. אם שום דבר לא נפתח, כתבו לנו ל־${EMAIL}.`,
+    },
+    mailSubject: 'delaCRM: הודעה חדשה מהאתר',
   },
 
   cta: {

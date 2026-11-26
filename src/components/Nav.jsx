@@ -29,6 +29,9 @@ export default function Nav() {
           <a className="signin" href={APP}>
             {nav.signIn}
           </a>
+          <a className="btn btn-line btn-sm nav-contact" href={nav.contact.href} data-cta="nav-contact">
+            {nav.contact.label}
+          </a>
           <a className="btn btn-solid btn-sm" href={APP} data-cta="nav-trial">
             {nav.trial}
           </a>
@@ -44,6 +47,7 @@ export default function Nav() {
             {l.label}
           </a>
         ))}
+        <a href={nav.contact.href}>{nav.contact.label}</a>
         <a href={APP}>{nav.signIn}</a>
         <LangToggle />
       </div>

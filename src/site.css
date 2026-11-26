@@ -72,6 +72,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .nav .btn-solid{background:var(--ink);color:var(--paper)}
 .nav[data-theme="dark"] .btn-solid{background:var(--paper);color:var(--ink)}
 .nav .btn-solid:hover{background:var(--bright);color:#fff}
+.nav .nav-contact{color:inherit;border-color:rgba(19,28,23,.16)}
+.nav[data-theme="dark"] .nav-contact{border-color:rgba(244,242,236,.24)}
+.nav .nav-contact:hover{color:inherit}
 .nav-prog{position:absolute;left:0;bottom:-1px;height:1px;width:100%;background:var(--bright);transform-origin:0 50%;transform:scaleX(0)}
 /* dots */
 .dots{position:fixed;inset-inline-end:clamp(12px,1.4vw,24px);top:50%;transform:translateY(-50%);z-index:70;display:flex;flex-direction:column;gap:14px}
@@ -572,3 +575,30 @@ html[dir="rtl"]{--sans:Heebo,Archivo,Helvetica,Arial,sans-serif;--mono:Heebo,'IB
 [dir="rtl"] .p-list{padding:24px 0 0}
 [dir="rtl"] .qa .ans p{padding-inline-end:0;padding-left:0}
 }
+/* contact: the "Get in touch" form every contact button leads to */
+.ct-side .lede{max-width:40ch}
+.ct-card{background:var(--card);border:1px solid var(--rule);border-radius:var(--r-lg);padding:clamp(24px,3vw,40px)}
+.ct-card form{display:flex;flex-direction:column;gap:20px}
+.ct-card h3{font-size:clamp(22px,calc(var(--u)*1.7),28px);letter-spacing:-.03em}
+.ct-sub{margin-top:-12px;font-size:14.5px;color:var(--mid)}
+.ct-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px}
+.ct-field{display:flex;flex-direction:column;gap:8px;min-width:0}
+.ct-label{font:600 11px/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mid)}
+.ct-label em{font-style:normal;color:var(--accent)}
+.ct-field input,.ct-field select,.ct-field textarea{width:100%;min-height:50px;padding:12px 16px;font:inherit;font-size:15.5px;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:14px;outline:0;transition:border-color .2s,box-shadow .2s,background .2s}
+.ct-field textarea{min-height:110px;resize:vertical}
+.ct-field select{appearance:none;-webkit-appearance:none;padding-inline-end:40px;background-image:linear-gradient(45deg,transparent 50%,var(--mid) 50%),linear-gradient(135deg,var(--mid) 50%,transparent 50%);background-size:5px 5px;background-repeat:no-repeat;background-position:calc(100% - 20px) 50%,calc(100% - 15px) 50%}
+[dir="rtl"] .ct-field select{background-position:15px 50%,20px 50%}
+.ct-field select:invalid{color:var(--soft)}
+.ct-field ::placeholder{color:var(--soft);opacity:1}
+.ct-field input:focus,.ct-field select:focus,.ct-field textarea:focus{border-color:var(--bright);background:var(--card);box-shadow:0 0 0 4px var(--accent-soft)}
+[dir="rtl"] .ct-field input[dir="ltr"]{text-align:right}
+.ct-trap{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.ct-send{width:100%;margin-top:4px}
+.ct-send:disabled{opacity:.6;cursor:wait}
+.ct-err{font-size:14px;color:#9A3B22}
+.ct-fine{font-size:13px;line-height:1.5;color:var(--soft)}
+.ct-done{display:flex;flex-direction:column;align-items:flex-start;gap:16px;padding:clamp(8px,2vh,24px) 0}
+.ct-done p{font-size:15.5px;color:var(--mid);max-width:44ch}
+.ct-check{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-size:24px;font-weight:600}
+@media(max-width:600px){.ct-grid{grid-template-columns:minmax(0,1fr)}.nav .nav-contact{display:none}}
