@@ -4,7 +4,7 @@ import { useCopy } from '../i18n/index.js'
 import { EMAIL, FORM_ENDPOINT } from '../content/links.js'
 
 /** The order the answers are written out in, in the email fallback. */
-const ORDER = ['email', 'firstName', 'lastName', 'business', 'phone', 'type', 'country', 'message']
+const ORDER = ['fullName', 'email', 'phone']
 
 /**
  * "Get in touch": a short form every contact button on the page leads to.
@@ -78,37 +78,11 @@ export default function Contact() {
                 <h3>{c.card}</h3>
                 <p className="ct-sub">{c.required}</p>
 
-                <Field name="email" type="email" autoComplete="email" dir="ltr" required {...f.email} />
+                <Field name="fullName" autoComplete="name" required {...f.fullName} />
                 <div className="ct-grid">
-                  <Field name="firstName" autoComplete="given-name" required {...f.firstName} />
-                  <Field name="lastName" autoComplete="family-name" required {...f.lastName} />
-                  <Field name="business" autoComplete="organization" required {...f.business} />
-                  <Field name="phone" type="tel" autoComplete="tel" dir="ltr" {...f.phone} />
-                  <label className="ct-field">
-                    <span className="ct-label">
-                      {f.type.label} <em>*</em>
-                    </span>
-                    <select name="type" required defaultValue="">
-                      <option value="" disabled>
-                        {f.type.placeholder}
-                      </option>
-                      {f.type.options.map((o) => (
-                        <option key={o}>{o}</option>
-                      ))}
-                    </select>
-                  </label>
-                  <Field
-                    name="country"
-                    autoComplete="country-name"
-                    required
-                    defaultValue={f.country.value}
-                    {...f.country}
-                  />
+                  <Field name="email" type="email" autoComplete="email" dir="ltr" required {...f.email} />
+                  <Field name="phone" type="tel" autoComplete="tel" dir="ltr" required {...f.phone} />
                 </div>
-                <label className="ct-field">
-                  <span className="ct-label">{f.message.label}</span>
-                  <textarea name="message" rows={4} placeholder={f.message.placeholder} />
-                </label>
                 {/* Hidden from people; a bot that fills it in is ignored. */}
                 <input className="ct-trap" name="_gotcha" tabIndex={-1} autoComplete="off" aria-hidden="true" />
 
@@ -135,7 +109,7 @@ export default function Contact() {
 }
 
 /** One labelled text input; a * after the label when it's required. */
-function Field({ label, placeholder, required, value: _v, ...input }) {
+function Field({ label, placeholder, required, ...input }) {
   return (
     <label className="ct-field">
       <span className="ct-label">
