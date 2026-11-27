@@ -1,20 +1,20 @@
 import { StrictMode } from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import App from './App.jsx'
-import { LocaleProvider, applyDocumentLocale, detectLocale } from './i18n/index.js'
+import { LocaleProvider, PAGES, applyDocumentLocale, detectPage } from './i18n/index.js'
 import { copy } from './content/index.js'
 import { startAttribution } from './attribution.js'
 import './site.css'
 
 // The address decides the language (see i18n/locale.js), so this matches the
 // page the build prerendered for it.
-const locale = detectLocale()
-applyDocumentLocale(locale, copy[locale].meta)
+const page = detectPage()
+applyDocumentLocale(PAGES[page].locale, copy[page].meta)
 startAttribution()
 
 const app = (
   <StrictMode>
-    <LocaleProvider initial={locale}>
+    <LocaleProvider page={page}>
       <App />
     </LocaleProvider>
   </StrictMode>

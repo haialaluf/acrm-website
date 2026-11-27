@@ -1,14 +1,17 @@
 import { createContext, useContext, useEffect, useMemo } from 'react'
-import { applyDocumentLocale, dirOf } from './locale.js'
+import { PAGES, applyDocumentLocale, dirOf } from './locale.js'
 import { copy } from '../content/index.js'
 
 const Ctx = createContext(null)
 
-/** The language is fixed per page; switching it is a link to the other page. */
-export function LocaleProvider({ initial, children }) {
-  const locale = initial
+/**
+ * The page (a key of PAGES) decides the language and the copy; switching
+ * language is a link to the other page.
+ */
+export function LocaleProvider({ page, children }) {
+  const { locale } = PAGES[page]
 
-  const value = useMemo(() => ({ locale, dir: dirOf(locale), t: copy[locale] }), [locale])
+  const value = useMemo(() => ({ page, locale, dir: dirOf(locale), t: copy[page] }), [page, locale])
 
   useEffect(() => {
     applyDocumentLocale(locale, value.t.meta)

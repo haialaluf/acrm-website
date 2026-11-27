@@ -3,9 +3,11 @@ export {
   LOCALES,
   DEFAULT_LOCALE,
   PATHS,
+  PAGES,
   applyDocumentLocale,
-  detectLocale,
+  detectPage,
   dirOf,
   hrefFor,
   localeFromPath,
+  pageFromPath,
 } from './locale.js'

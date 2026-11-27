@@ -11,6 +11,8 @@ import { writeStored } from '../i18n/locale.js'
  */
 export default function LangToggle() {
   const { t } = useLocale()
+  // A page in one language only (an offer page) has nothing to switch to.
+  if (!t.switchTo) return null
   const { label, title, lang } = t.switchTo
 
   return (

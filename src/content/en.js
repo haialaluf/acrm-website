@@ -7,13 +7,13 @@ const CHAT_SETUP = whatsapp('Hi, I’d like to hear about the setup package')
    contact form, so their wording has to say so too. */
 const CHAT_LABEL = HAS_WHATSAPP ? 'Chat with us on WhatsApp' : 'Get in touch'
 const VIA = HAS_WHATSAPP ? 'on WhatsApp' : 'through our contact form'
-const TERMS = 'No credit card · No commitment · ₪150/month incl. VAT'
+const TERMS = 'No credit card · No commitment · ₪200/month incl. VAT'
 
 export default {
   meta: {
     title: 'delaCRM | WhatsApp automations for one-person businesses: lead replies, reminders and an AI agent',
     description:
-      'delaCRM answers leads and customers on WhatsApp and sends reminders and follow-ups, from your existing number over the official connection. Want to automate another process? Describe it to Claude or ChatGPT. ₪150/month incl. VAT. Try it free.',
+      'delaCRM answers leads and customers on WhatsApp and sends reminders and follow-ups, from your existing number over the official connection. Want to automate another process? Describe it to Claude or ChatGPT. ₪200/month incl. VAT. Try it free.',
   },
 
   /** Shown on the button that switches away from this language. */
@@ -56,7 +56,7 @@ export default {
     // Hidden until there is a WhatsApp number: an email button this high up
     // competes with the trial for nothing.
     secondary: HAS_WHATSAPP ? { label: CHAT_LABEL, href: CHAT } : null,
-    note: 'Same number · No credit card · No commitment · ₪150/month',
+    note: 'Same number · No credit card · No commitment · ₪200/month',
     /* The inbox beside the headline. It plays `scenes` in turn; each step
        waits `d` ms, then adds one message to the open conversation. */
     device: {
@@ -130,12 +130,12 @@ export default {
       automations: {
         eyebrow: 'WhatsApp automations for small businesses',
         title: 'Business automations, no developer needed',
-        lede: 'A message for every new lead, a reminder before a visit, a review request after a job. Start free, or build them with us. Want to automate another process? Describe it to Claude or ChatGPT and it builds a draft.',
+        lede: 'A message for every new lead, a reminder before a visit, a review request after a job. Start free, or build them with us for ₪399. Want to automate another process? Describe it to Claude or ChatGPT and it builds a draft.',
       },
       ai: {
         eyebrow: 'An AI agent for WhatsApp',
         title: 'An AI agent that answers your WhatsApp while you’re busy',
-        lede: 'It answers from your business’s own information, books and moves appointments in your calendar, and passes you only what needs you. We’ll build it with you.',
+        lede: 'It answers from your business’s own information, books and moves appointments in your calendar, and passes you only what needs you. We’ll build it with you for ₪399 instead of ₪1,999, incl. VAT.',
       },
       build: {
         eyebrow: 'A WhatsApp system that works with Claude and ChatGPT',
@@ -176,7 +176,7 @@ export default {
     title: 'The work nobody pays you for',
     lede: 'Five jobs that eat your evenings. delaCRM does them for you, from your existing number, even while you’re working.',
     cta: 'Try it free',
-    note: 'No credit card · No commitment · ₪150/month incl. VAT',
+    note: TERMS,
     stage: 'Live example',
     /* One chat per item, played while that item is open. `at` is when a
        message appears, in ms from the start; `off` is when it goes again;
@@ -345,7 +345,7 @@ export default {
         },
         {
           title: 'With us',
-          body: 'We design and build automations for your processes, and your AI agents, with you. Then you carry on with the monthly subscription.',
+          body: 'We design and build automations for your processes, and your AI agents, for ₪399 instead of ₪1,999, incl. VAT. Then you carry on with the monthly subscription.',
           cta: { label: CHAT_LABEL, href: CHAT_SETUP },
         },
       ],
@@ -402,7 +402,7 @@ export default {
       name: 'delaCRM',
       badge: 'All inclusive',
       price: {
-        now: '₪150',
+        now: '₪200',
         unit: '/month, incl. VAT',
         note: 'One flat price, every month',
       },
@@ -438,7 +438,7 @@ export default {
     items: [
       {
         q: 'How much does it cost?',
-        a: '₪150 a month including VAT. The price is per business and includes the whole system; extra users cost nothing. Separately, Meta charges a few agorot for each message the business starts, such as a reminder or a broadcast, and for replies to customers only beyond 1,000 a month.',
+        a: '₪200 a month including VAT. The price is per business and includes the whole system; extra users cost nothing. Separately, Meta charges a few agorot for each message the business starts, such as a reminder or a broadcast, and for replies to customers only beyond 1,000 a month.',
       },
       {
         q: 'What does the free trial include?',
@@ -466,7 +466,7 @@ export default {
       },
       {
         q: 'What does the setup package include?',
-        a: 'A discovery session with our team: how customers reach you, what they ask and what you answer. Then we build automations for your processes, and your AI agents, with you, and test them before they talk to customers.',
+        a: 'A discovery session with our team: how customers reach you, what they ask and what you answer. Then we build automations for your processes, and your AI agents, with you, and test them before they talk to customers. The regular price is ₪1,999; right now it’s ₪399 including VAT, one-time.',
       },
       {
         q: 'Is there a commitment? What happens to my data if I leave?',

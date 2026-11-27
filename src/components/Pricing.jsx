@@ -68,23 +68,24 @@ export default function Pricing() {
                 ))}
               </ul>
             </div>
-            {/* Setup package card: hidden for now
-            <div className="setup" data-rv="" style={delay('.15s')}>
-              <div>
-                <div className="p-head">
-                  <h3>{setup.name}</h3>
-                  <span className="p-badge lt">{setup.badge}</span>
+            {/* Left out on pages whose offer has no setup package. */}
+            {setup && (
+              <div className="setup" data-rv="" style={delay('.15s')}>
+                <div>
+                  <div className="p-head">
+                    <h3>{setup.name}</h3>
+                    <span className="p-badge lt">{setup.badge}</span>
+                  </div>
+                  <p>{setup.desc}</p>
                 </div>
-                <p>{setup.desc}</p>
+                <div className="setup-buy">
+                  <Price price={setup.price} wasFirst />
+                  <a className="btn btn-line btn-sm" href={setup.cta.href} data-cta="pricing-setup">
+                    {setup.cta.label} <Arrow />
+                  </a>
+                </div>
               </div>
-              <div className="setup-buy">
-                <Price price={setup.price} wasFirst />
-                <a className="btn btn-line btn-sm" href={setup.cta.href} data-cta="pricing-setup">
-                  {setup.cta.label} <Arrow />
-                </a>
-              </div>
-            </div>
-            */}
+            )}
           </div>
         </div>
       </div>

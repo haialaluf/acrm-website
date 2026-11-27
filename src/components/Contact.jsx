@@ -4,7 +4,7 @@ import { useCopy } from '../i18n/index.js'
 import { EMAIL, FORM_ENDPOINT } from '../content/links.js'
 
 /** The order the answers are written out in, in the email fallback. */
-const ORDER = ['fullName', 'email', 'phone']
+const ORDER = ['fullName', 'email', 'phone', 'source']
 
 /**
  * "Get in touch": a short form every contact button on the page leads to.
@@ -22,6 +22,8 @@ export default function Contact() {
     const data = Object.fromEntries(new FormData(e.currentTarget))
     if (data._gotcha) return // the hidden field only bots fill in
     delete data._gotcha
+    // Which page the lead came from, on pages that name one (an offer page).
+    if (c.source) data.source = c.source
 
     if (!FORM_ENDPOINT) {
       const body = ORDER.filter((k) => data[k]).map((k) => `${f[k].label}: ${data[k]}`).join('\n')

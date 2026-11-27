@@ -9,9 +9,11 @@
        then a choice they made with the toggle (i18n/locale.js stores it),
        then, only on the English home page, the two signals the browser gives
        for free, its time zone and its preferred languages. Crawlers carry
-       none of these, so each sees the page it asked for. */
+       none of these, so each sees the page it asked for. An offer page
+       (PAGES in i18n/locale.js) is in one language only, so it is left be. */
     (function () {
       var path = location.pathname
+      if (/^\/retreat-israel\/?$/.test(path)) return
       var here = /^\/he(\/|$)/.test(path) ? 'he' : 'en'
       var ok = function (v) { return v === 'en' || v === 'he' ? v : null }
       var want = ok(new URLSearchParams(location.search).get('lang'))

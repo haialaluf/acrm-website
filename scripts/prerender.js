@@ -1,5 +1,5 @@
 /**
- * Runs after both Vite builds. Writes each language's page with its content
+ * Runs after both Vite builds. Writes each page (PAGES) with its content
  * already in the HTML (AI crawlers such as GPTBot and ClaudeBot don't run
  * scripts, and Google indexes the HTML before it gets round to rendering), and
  * the files search engines and agents look for: sitemap.xml, robots.txt,
@@ -16,7 +16,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const dist = join(root, 'dist')
 const server = join(root, 'dist-server')
 
-const { render, copy, APP, EMAIL, LOCALES, PATHS, dirOf } = await import(
+const { render, copy, APP, EMAIL, LOCALES, PAGES, PATHS, dirOf } = await import(
   pathToFileURL(join(server, 'entry-server.js')).href
 )
 
@@ -114,7 +114,6 @@ function jsonLd(locale) {
             url: APP,
             availability: 'https://schema.org/InStock',
           },
-          /* Setup package offer: hidden for now, along with its pricing card.
           {
             '@type': 'Offer',
             name: plain(setup.name),
@@ -129,7 +128,6 @@ function jsonLd(locale) {
             },
             availability: 'https://schema.org/InStock',
           },
-          */
         ],
       },
       {
@@ -182,6 +180,35 @@ function head(locale) {
     `<meta name="twitter:description" content="${esc(t.meta.description)}" />`,
     `<meta name="twitter:image" content="${image}" />`,
     `<script type="application/ld+json">${ld}</script>`,
+  ].join('\n  ')
+}
+
+/**
+ * An offer page (PAGES) has its own terms, so it stays out of search results
+ * and points nowhere else; it keeps the link preview, as it is shared by hand.
+ */
+function offerHead(page) {
+  const t = copy[page]
+  const { locale, path } = PAGES[page]
+  const image = `${SITE}/og-${locale}.png`
+  return [
+    `<title>${esc(t.meta.title)}</title>`,
+    `<meta name="description" content="${esc(t.meta.description)}" />`,
+    `<link rel="canonical" href="${SITE + path}" />`,
+    `<meta name="robots" content="noindex, follow" />`,
+    `<meta property="og:type" content="website" />`,
+    `<meta property="og:site_name" content="delaCRM" />`,
+    `<meta property="og:url" content="${SITE + path}" />`,
+    `<meta property="og:title" content="${esc(t.meta.title)}" />`,
+    `<meta property="og:description" content="${esc(t.meta.description)}" />`,
+    `<meta property="og:image" content="${image}" />`,
+    `<meta property="og:image:width" content="1200" />`,
+    `<meta property="og:image:height" content="630" />`,
+    `<meta property="og:locale" content="${OG_LOCALE[locale]}" />`,
+    `<meta name="twitter:card" content="summary_large_image" />`,
+    `<meta name="twitter:title" content="${esc(t.meta.title)}" />`,
+    `<meta name="twitter:description" content="${esc(t.meta.description)}" />`,
+    `<meta name="twitter:image" content="${image}" />`,
   ].join('\n  ')
 }
 
@@ -255,12 +282,11 @@ ${plan.price.wasLabel ? `${plain(plan.price.wasLabel)}. ` : ''}${plain(plan.pric
 
 ${list(plan.features)}
 
-${'' /* Setup package: hidden for now, along with its pricing card.
 ### ${plain(setup.name)}: ${plain(setup.price.now)} ${plain(setup.price.unit)}
 
 ${plain(setup.price.wasLabel)}. ${plain(setup.desc)}
 
-*/}${plain(t.pricing.footnote)}
+${plain(t.pricing.footnote)}
 
 ## ${heading(t.faq.label)}: ${plain(t.faq.title)}
 
@@ -293,9 +319,8 @@ delaCRM is a WhatsApp-first CRM for one-person and small businesses, made in Tel
 
 Key facts:
 
-- Price: ${plain(t.pricing.plan.price.now)}${plain(t.pricing.plan.price.unit)} (${plain(t.pricing.plan.price.note)}). One plan, every feature, unlimited users. Free trial with no credit card (100 messages a month).${'' /* Setup package: hidden for now, along with its pricing card.
+- Price: ${plain(t.pricing.plan.price.now)}${plain(t.pricing.plan.price.unit)} (${plain(t.pricing.plan.price.note)}). One plan, every feature, unlimited users. Free trial with no credit card (100 messages a month).
 - Setup package: ${plain(t.pricing.setup.price.now)} ${plain(t.pricing.setup.price.unit)} one-time, ${plain(t.pricing.setup.price.wasLabel)}.
-*/}
 - Channels: ${plain(t.allInOne.items.slice(0, 3).join('; '))}.
 - Works with Claude and ChatGPT as a connector (MCP). Also has an API and webhooks.
 - Meta charges its own per-message fees for business-initiated template messages, separately from the subscription.
@@ -355,15 +380,16 @@ ${LOCALES.map((a) => `    <xhtml:link rel="alternate" hreflang="${a}" href="${ur
 
 const template = readFileSync(join(dist, 'index.html'), 'utf8')
 
-for (const locale of LOCALES) {
+// A language's page is named after its language, so `page` is `locale` there.
+for (const [page, { path, locale, offer }] of Object.entries(PAGES)) {
   const html = template
     .replace('<html lang="en">', `<html lang="${locale}" dir="${dirOf(locale)}">`)
-    .replace('<!--seo-->', head(locale))
-    .replace('<!--app-->', render(locale))
-  const dir = join(dist, PATHS[locale])
+    .replace('<!--seo-->', offer ? offerHead(page) : head(locale))
+    .replace('<!--app-->', render(page))
+  const dir = join(dist, path)
   mkdirSync(dir, { recursive: true })
   writeFileSync(join(dir, 'index.html'), html)
-  writeFileSync(join(dir, 'index.md'), markdown(locale))
+  if (!offer) writeFileSync(join(dir, 'index.md'), markdown(locale))
 }
 
 writeFileSync(join(dist, 'llms.txt'), llms())
@@ -371,4 +397,4 @@ writeFileSync(join(dist, 'robots.txt'), robots)
 writeFileSync(join(dist, 'sitemap.xml'), sitemap)
 rmSync(server, { recursive: true, force: true })
 
-console.log(`prerendered ${LOCALES.map((l) => PATHS[l]).join(', ')} with sitemap, robots, llms.txt`)
+console.log(`prerendered ${Object.values(PAGES).map((p) => p.path).join(', ')} with sitemap, robots, llms.txt`)

@@ -22,10 +22,32 @@ export const PATHS = { en: '/', he: '/he/' }
 export const localeFromPath = (pathname) =>
   /^\/he(\/|$)/.test(pathname) ? 'he' : DEFAULT_LOCALE
 
-/** Which language this page is in. */
-export function detectLocale() {
+/**
+ * Every page the site has, by name: one per language, plus offer pages, which
+ * are a language's page with their own terms (their copy is in src/content).
+ * An offer page is in one language only, has no toggle, and is left out of
+ * search results and the sitemap. index.html skips its language redirect on
+ * them; keep the two in step.
+ */
+export const PAGES = {
+  en: { path: PATHS.en, locale: 'en' },
+  he: { path: PATHS.he, locale: 'he' },
+  retreat: { path: '/retreat-israel/', locale: 'he', offer: true },
+}
+
+/** Which page is at `pathname`. */
+export function pageFromPath(pathname) {
+  const offer = Object.keys(PAGES).find((p) => {
+    const { path, offer } = PAGES[p]
+    return offer && (pathname === path || pathname === path.slice(0, -1))
+  })
+  return offer || localeFromPath(pathname)
+}
+
+/** Which page this is. */
+export function detectPage() {
   if (typeof window === 'undefined') return DEFAULT_LOCALE
-  return localeFromPath(window.location.pathname)
+  return pageFromPath(window.location.pathname)
 }
 
 /** A choice the visitor made themselves beats anything the script detects. */
